@@ -28,6 +28,14 @@ skill/
 
 ## 安装到 Codex skills
 
+一行安装：
+
+```bash
+tmpdir="$(mktemp -d)" && git clone --depth 1 https://github.com/kt-aicoding/skill-image.git "$tmpdir" && mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills" && rm -rf "${CODEX_HOME:-$HOME/.codex}/skills/skill-image" && cp -R "$tmpdir/skill/skill-image" "${CODEX_HOME:-$HOME/.codex}/skills/skill-image"
+```
+
+本地开发时也可以从当前目录复制：
+
 ```bash
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
 cp -R skill/skill-image "${CODEX_HOME:-$HOME/.codex}/skills/"
@@ -56,7 +64,8 @@ skill/skill-image/scripts/recommend-image-tool.sh logo
 ## 验证
 
 ```bash
-python3 /Users/zhengmin/.codex/skills/.system/skill-creator/scripts/quick_validate.py skill/skill-image
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" skill/skill-image
 bash -n skill/skill-image/scripts/recommend-image-tool.sh
 ```
 
+如果当前 Codex 环境没有安装 `skill-creator` 系统 skill，至少运行 `bash -n` 并检查 `skill/skill-image/SKILL.md`、`agents/openai.yaml`、`references/*.md` 是否存在。
