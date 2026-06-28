@@ -1,0 +1,4 @@
+interface:
+  display_name: "Image Tool Selector"
+  short_description: "Choose the right visual asset tool"
+  default_prompt: "Use $skill-image to choose the right image, diagram, screenshot, or visual asset workflow for my project."
