@@ -23,23 +23,26 @@ skill/
       licensing.md
       sources.md
     scripts/
+      export-svg.sh
       recommend-image-tool.sh
 ```
 
-## 安装到 Codex skills
+## 安装到 Codex
 
-一行安装：
+推荐在 Codex 中使用内置安装器：
 
-```bash
-tmpdir="$(mktemp -d)" && git clone --depth 1 https://github.com/kt-aicoding/skill-image.git "$tmpdir" && mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills" && rm -rf "${CODEX_HOME:-$HOME/.codex}/skills/skill-image" && cp -R "$tmpdir/skill/skill-image" "${CODEX_HOME:-$HOME/.codex}/skills/skill-image"
+```text
+Use $skill-installer to install skill-image from https://github.com/kt-aicoding/skill-image/tree/main/skill/skill-image.
 ```
 
-本地开发时也可以从当前目录复制：
+本地开发时，把 Skill 链接到 Codex 当前用户目录 `$HOME/.agents/skills`：
 
 ```bash
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-cp -R skill/skill-image "${CODEX_HOME:-$HOME/.codex}/skills/"
+mkdir -p "$HOME/.agents/skills"
+test -e "$HOME/.agents/skills/skill-image" || ln -s "$PWD/skill/skill-image" "$HOME/.agents/skills/skill-image"
 ```
+
+Codex 会自动检测 Skill 变化；若列表未刷新，重启 Codex。
 
 ## 使用
 
@@ -66,6 +69,7 @@ skill/skill-image/scripts/recommend-image-tool.sh logo
 ```bash
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" skill/skill-image
 bash -n skill/skill-image/scripts/recommend-image-tool.sh
+bash -n skill/skill-image/scripts/export-svg.sh
 ```
 
 如果当前 Codex 环境没有安装 `skill-creator` 系统 skill，至少运行 `bash -n` 并检查 `skill/skill-image/SKILL.md`、`agents/openai.yaml`、`references/*.md` 是否存在。

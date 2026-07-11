@@ -15,7 +15,7 @@ Use these recipes when the user asks how to implement the selected workflow.
 4. If PNG is needed:
 
 ```bash
-scripts/export-svg.sh assets/readme tmp/readme-images
+"<skill-directory>/scripts/export-svg.sh" assets/readme tmp/readme-images
 ```
 
 ## README Banner / OG Image
@@ -72,4 +72,3 @@ Prefer:
 - FLUX.1 schnell or FLUX.2 klein 4B when Apache-2.0-compatible model weights are required.
 
 Record model, license, prompt, seed, and date.
-

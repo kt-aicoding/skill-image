@@ -1,6 +1,6 @@
 ---
 name: skill-image
-description: Guide image, diagram, screenshot, logo/banner, README visual asset, and CLI demo tool selection. Use when choosing between SVG, D2, draw.io, Excalidraw, Playwright screenshots, VHS, Satori/resvg/Sharp, Remotion, ComfyUI, Diffusers, OpenAI/Gemini/FLUX/Ideogram, or other local/free/cloud image generation tools; also use when the user asks what image tool fits a scenario or asks for commercial/free/licensing tradeoffs.
+description: Choose visual tools for diagrams, screenshots, README assets, CLI demos, logos, or image generation. Use for planning, not direct editing.
 ---
 
 # Skill Image
@@ -58,9 +58,9 @@ Read only the reference needed for the current task:
 - For AI-generated brand or marketing assets, mark outputs as drafts unless licensing and trademark checks are complete.
 - When the user asks for “free”, distinguish local-free, open-source-free, free-tier, and commercial-free.
 
-## Script
+## Scripts
 
-Use `scripts/recommend-image-tool.sh <scenario>` for a quick deterministic recommendation. Supported scenarios include:
+Resolve this Skill's directory from the loaded `SKILL.md` path. Use `scripts/recommend-image-tool.sh <scenario>` for a quick deterministic recommendation. Supported scenarios include:
 
 ```text
 readme-diagram
@@ -74,3 +74,4 @@ cloud-ai
 video
 ```
 
+Use `scripts/export-svg.sh <input.svg|input-directory> <output-directory> [width]` for deterministic SVG-to-PNG export. It prefers `rsvg-convert`, then ImageMagick, and falls back to `sips` on macOS.

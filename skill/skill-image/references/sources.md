@@ -31,6 +31,7 @@ Use these official sources when current pricing, license, or API behavior matter
 - stable-diffusion.cpp: https://github.com/leejet/stable-diffusion.cpp
 - FLUX.1 schnell: https://huggingface.co/black-forest-labs/FLUX.1-schnell
 - FLUX.1 dev license: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
+- FLUX.2 klein 4B model and Apache-2.0 license: https://huggingface.co/black-forest-labs/FLUX.2-klein-4B
 
 ## Cloud AI
 
@@ -48,4 +49,3 @@ Use these official sources when current pricing, license, or API behavior matter
 - Leonardo API: https://leonardo.ai/api
 - Krea pricing: https://www.krea.ai/pricing
 - Recraft pricing: https://www.recraft.ai/pricing
-
